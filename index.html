@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>初雪 · 末班灯火 | HTML5打字小游戏 V5.1</title>
+  <title>初雪 · 末班灯火 | HTML5打字小游戏 V5.2</title>
   <style>
     body {
       margin: 0;
@@ -65,8 +65,55 @@
       color: #ffbf77;
       font-size: 20px;
     }
+    body:has(#pc-only:not([hidden])) {
+      height: auto;
+      min-height: 100vh;
+      min-height: 100svh;
+      background: radial-gradient(ellipse at 20% 0%, #143346, transparent 67%),
+        linear-gradient(150deg, #090f1e 45%, #211933);
+    }
+    #pc-only {
+      font-family: system-ui, sans-serif;
+      margin: 24px 0;
+      width: min(86vw, 460px);
+      box-sizing: border-box;
+      background: #0c1628;
+      color: #e6f6ff;
+      border: 1px solid #34445d;
+      border-left: 4px solid #8bffe2;
+      box-shadow: 8px 8px #06091066;
+      padding: clamp(20px, 6vw, 36px);
+    }
+    #pc-only header {
+      color: #8bffe2;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+    #pc-only h1 {
+      font-size: clamp(19px, 5.5vw, 26px);
+      line-height: 1.5;
+      margin: 22px 0 8px;
+    }
+    #pc-only span { display: inline-block }
+    #pc-only p { font-size: 16px; margin: 0 }
   </style>
   <body>
+    <main id="pc-only" hidden>
+      <header>初雪 · 末班灯火</header>
+      <h1><span>请使用 PC 端的</span><span>浏览器进行访问</span></h1>
+      <p>本游戏需要物理键盘</p>
+    </main>
+    <script>
+      // Tablets can report mobile=false. iPadOS may identify itself as macOS.
+      const hints = navigator.userAgentData
+      const ua = navigator.userAgent
+      const ipadDesktop = (navigator.platform === 'MacIntel' || /Macintosh/i.test(ua)) &&
+        navigator.maxTouchPoints > 1
+      if (hints?.mobile || /^(Android|iOS)$/i.test(hints?.platform) ||
+          /Android|iPhone|iPad|iPod|Windows Phone|Mobile|Silk\//i.test(ua) || ipadDesktop) {
+        document.getElementById('pc-only').hidden = false
+      }
+    </script>
     <dialog aria-labelledby="heading">
       <h2 id="heading">来弹数字位数</h2>
       <section>
@@ -78,6 +125,8 @@
       <p>裂隙共鸣持续 9 秒，世界速度 20%。<br />单键拦截来弹，击杀恢复 5 HP。</p>
       <div>Enter 保存　　Esc 取消</div>
     </dialog>
-    <script type="module" src="./src/main.ts"></script>
+    <script type="module">
+      if (document.getElementById('pc-only').hidden) void import('./src/main.ts')
+    </script>
   </body>
 </html>

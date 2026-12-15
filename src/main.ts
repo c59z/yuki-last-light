@@ -881,7 +881,7 @@ class Night extends Phaser.Scene {
                 '跳过',
               ]
             : ['', '', '']
-      label('N E W   E L Y S I U M    /    V5.1', 115, 237, 18, ice)
+      label('N E W   E L Y S I U M    /    V5.2', 115, 237, 18, ice)
       label(heading, 110, 321, 64)
       label(line, 115, 406, 24, soft)
       box(115, 464, 263, 60, ice)
