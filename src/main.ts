@@ -680,6 +680,20 @@ class Night extends Phaser.Scene {
     const smooth = move * move * (3 - 2 * move)
     const motion = round ? (same ? move : 0) : same ? smooth : view % 2
     const active = phase === 'fight'
+    // One drawing unit is a pixel in the original composition. Expand only the scenery.
+    const vw = Math.max(1, document.body.clientWidth)
+    const vh = Math.max(1, document.body.clientHeight)
+    const fit = Math.min(1, Math.sqrt((1920 * 1080) / (vw * vh)), 3072 / Math.max(vw, vh))
+    const width = Math.max(1, Math.round(vw * fit))
+    const height = Math.max(1, Math.round(vh * fit))
+    if (this.surface.width !== width || this.surface.height !== height) {
+      this.scale.resize(width, height)
+      this.surface.setSize(width, height)
+    }
+    const scale = Math.min(width / 1280, height / 720)
+    const sceneW = width / scale, sceneH = height / scale
+    const padX = (sceneW - 1280) / 2, padY = (sceneH - 720) / 2
+    world?.resize(sceneW, sceneH)
     world?.frame(
       chapter(view),
       active ? enemies : [],
@@ -694,13 +708,16 @@ class Night extends Phaser.Scene {
     c.imageSmoothingEnabled = false
     const flatIndex = same && move >= 0.5 ? (index === 10 ? 6 : index + 1) : view
     const zoom = world || quiet ? 0 : Math.sin(move * Math.PI) * 85
-    c.drawImage(
-      world?.canvas ?? this.backgrounds[flatIndex],
-      -zoom,
-      -zoom * 0.56,
-      1280 + zoom * 2,
-      720 + zoom * 1.12,
-    )
+    c.resetTransform()
+    if (world) c.drawImage(world.canvas, 0, 0, width, height)
+    else {
+      // The fallback scenery has no actors or HUD baked into it.
+      const cover = Math.max(width / 1280, height / 720) * (1 + zoom / 640)
+      const w = 1280 * cover, h = 720 * cover
+      c.drawImage(this.backgrounds[flatIndex], (width - w) / 2, (height - h) / 2, w, h)
+    }
+    c.setTransform(scale, 0, 0, scale, padX * scale, padY * scale)
+    const left = -Math.ceil(padX), span = 1280 - 2 * left
     const { box, label } = brush(c)
     const ink = '#09101d',
       soft = '#a4bfce'
@@ -740,7 +757,7 @@ class Night extends Phaser.Scene {
       ].join(' '),
     )
 
-    box(0, 0, 1280, 78, '#080e1cf5')
+    box(left, 0, span, 78, '#080e1cf5')
     label(phase === 'title' ? '新 艾 利 西 恩' : '得分 ' + score, 30, 39, 21, ice)
     label(
       phase === 'title' ? '夜间巡行' : names[view] + (round ? ' · ' + round + ' 波' : ''),
@@ -753,7 +770,7 @@ class Night extends Phaser.Scene {
     label(quiet ? '低动态 [F3]' : '标准反馈 [F3]', 864, 39, 18, soft)
     label(muted ? '♫ 关  [F2]' : '♫ 开  [F2]', 1236, 39, 20, soft, 'right')
     if (phase === 'fight' && !paused) {
-      box(0, 630, 1280, 90, ink)
+      box(left, 630, span, 90, ink)
       c.save()
       c.translate(8, 260)
       c.scale(0.58, 0.58)
@@ -862,12 +879,12 @@ class Night extends Phaser.Scene {
         : world
           ? 0
           : Math.sin(move * Math.PI) ** 6
-      box(0, 78, 1280, 642, ink)
+      box(left, -Math.ceil(padY), span, Math.ceil(sceneH) + 1, ink)
       c.globalAlpha = 1
-      box(0, 630, 1280, 90, ink)
+      box(left, 630, span, 90, ink)
       label('前往  /  ' + names[index === 10 ? 6 : index + 1], 640, 672, 23, ice, 'center')
     } else {
-      box(0, 78, 1280, 642, '#060b1866')
+      box(left, 78, span, 642, '#060b1866')
       box(64, 178, 752, 388, '#090f20ed')
       box(64, 178, 7, 388, ice)
       const [heading, line, button] = paused
@@ -881,7 +898,7 @@ class Night extends Phaser.Scene {
                 '跳过',
               ]
             : ['', '', '']
-      label('N E W   E L Y S I U M    /    V5.2', 115, 237, 18, ice)
+      label('N E W   E L Y S I U M    /    V5.3', 115, 237, 18, ice)
       label(heading, 110, 321, 64)
       label(line, 115, 406, 24, soft)
       box(115, 464, 263, 60, ice)
@@ -903,6 +920,10 @@ class Night extends Phaser.Scene {
     }
     if (film && !paused) {
       const key = film === 'skill' ? 'summon-' + skin + '-' + tier + '.png' : skin + '-high.png'
+      c.save()
+      c.beginPath()
+      c.rect(0, 0, 1280, 720)
+      c.clip()
       cinema(
         c,
         film === 'skill',
@@ -914,14 +935,16 @@ class Night extends Phaser.Scene {
             : undefined,
         key,
       )
+      c.restore()
     }
     if (chapter(view) === 1 && !film && !paused && (active || travel)) {
-      for (let i = 0; i < 93; i++) {
+      for (let i = 0; i < Math.ceil(93 * span / 1280); i++) {
         const y = (i * 137 + weather * (i % 2 ? 282 : 364)) % 552
-        const x = (i * 391 + weather * 25) % 1280
+        const x = left + ((i * 391 + weather * 25) % span)
         box(x, 78 + y, 2, Math.min(16, 552 - y), '#bde5ff72')
       }
     }
+    c.resetTransform()
     this.surface.refresh()
   }
 }

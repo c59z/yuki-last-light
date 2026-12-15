@@ -1,4 +1,4 @@
-# 初雪 · 末班灯火 V5.2
+# 初雪 · 末班灯火 V5.3
 
 ![初雪发动裂隙共鸣](./preview/rift-resonance.webp)
 
@@ -8,9 +8,8 @@
 
 ## 试玩和开发
 
-请在配有物理键盘的 PC 浏览器中游玩。手机和平板访问时会看到「请使用 PC 端的浏览器进行访问」，不会启动游戏。
+请在配有物理键盘的 PC 浏览器中游玩。手机和平板访问时会看到「请使用 PC 端的浏览器进行访问」。
 
-- 直接玩请解压 Yuki-V5.2-Play.zip，双击 play.html。全程使用键盘，Enter 开始，Tab 换立绘，F1 设置，F2 静音，F3 低动态，Esc 暂停。更多操作见 V5.2-试玩手册.txt。
 - 源码包可直接放在新仓库根目录。开发推荐 Node.js 24。依赖安装需联网，游戏运行无需联网。
 
 ```sh
@@ -34,4 +33,3 @@ npm run preview
 - Phaser 3.90.0、Three.js r180、EventEmitter3 采用 MIT，见 Phaser-LICENSE.md、Three-LICENSE.txt、EventEmitter3-LICENSE.txt。
 - [方舟像素字体官方发布](https://github.com/TakWolf/ark-pixel-font/releases/tag/2026.11.10) 的 12px 等宽简体中文 WOFF2 原文件，见 OFL.txt。Lantern Extras 为本项目独立绘制的补字字体，补充帘、廊、警、隙和两个符号。页面不请求远程字体。
 - TypeScript、Vite 和类型定义仅用于构建。锁定版本和依赖许可见 package-lock.json。音乐和音效用 Web Audio 在本机合成。
-

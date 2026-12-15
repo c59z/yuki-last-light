@@ -926,8 +926,20 @@ export function setup() {
   const debug = context.getExtension('WEBGL_debug_renderer_info')
   const software =
     debug && /swiftshader|llvmpipe/i.test(context.getParameter(debug.UNMASKED_RENDERER_WEBGL))
-  renderer.setSize(software ? 704 : 1280, software ? 396 : 720, false)
   const camera = new T.PerspectiveCamera(62, 16 / 9, 0.1, 85)
+  let logicalWidth = 0, logicalHeight = 0
+  function resize(width: number, height: number) {
+    if (width === logicalWidth && height === logicalHeight) return
+    logicalWidth = width
+    logicalHeight = height
+    // Preserve the original focal length inside the centred 1280 x 720 playfield.
+    camera.aspect = width / height
+    camera.zoom = 720 / height
+    camera.updateProjectionMatrix()
+    const budget = software ? 704 * 396 : 1280 * 720
+    const scale = Math.min(Math.sqrt(budget / (width * height)), 3072 / Math.max(width, height))
+    renderer.setSize(Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)), false)
+  }
   const scenes = [0, 1, 2, 3].map(district)
   const actors = new T.Group()
   const orbs = [0, 1].map(() => {
@@ -1034,7 +1046,7 @@ export function setup() {
   function screen(e: Enemy, stage: number, retreat: number) {
     const { position, scale, depth } = project(e, stage, retreat)
     const ndc = position.applyMatrix4(actors.matrixWorld).project(camera)
-    return { x: 640 * (1 + ndc.x), y: 360 * (1 - ndc.y), size: (600 * scale) / depth }
+    return { x: 640 + logicalWidth * ndc.x / 2, y: 360 - logicalHeight * ndc.y / 2, size: (600 * scale) / depth }
   }
-  return { frame, canvas, screen, shatter, clearDebris, context }
+  return { frame, resize, canvas, screen, shatter, clearDebris, context }
 }

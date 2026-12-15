@@ -1,18 +1,22 @@
 <!doctype html>
 <html lang="zh-CN">
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>初雪 · 末班灯火 | HTML5打字小游戏 V5.2</title>
+  <title>初雪 · 末班灯火 | HTML5打字小游戏 V5.3</title>
   <style>
     body {
       margin: 0;
       background: #060910;
       display: grid;
       place-items: center;
+      height: 100vh;
       height: 100dvh;
     }
     canvas {
-      width: min(100vw, 177.777vh, 1440px);
-      height: auto;
+      position: fixed;
+      inset: 0;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
       display: block;
       pointer-events: none;
     }
@@ -23,10 +27,20 @@
       color: #e9f4fc;
       background: #0b1526;
       width: min(570px, 86vw);
-      padding: 28px 36px;
+      padding: clamp(12px, 3vw, 28px) clamp(12px, 3vw, 36px);
+      max-width: calc(100vw - 50px);
+      max-height: calc(100dvh - 64px);
+      overflow: auto;
       border: 3px solid #93f3da;
       pointer-events: none;
       user-select: none;
+    }
+    @media (max-width: 550px), (max-height: 440px) {
+      dialog, dialog p, dialog output { font-size: clamp(13px, 3.6vw, 16px) }
+      dialog h2 { font-size: 20px; margin-bottom: 8px }
+      dialog section { gap: 6px; margin: 8px 0 }
+      dialog section > div { padding: 6px }
+      dialog p { margin: 6px 0 }
     }
     dialog::backdrop {
       background: #050914cc;
