@@ -1,0 +1,20 @@
+{
+  "name": "yuki-typing",
+  "version": "5.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build --base ./",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@types/three": "^0.180.0",
+    "phaser": "3.90.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  }
+}

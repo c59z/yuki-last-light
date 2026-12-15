@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>初雪 · 末班灯火 | HTML5打字小游戏 V5.1</title>
+  <style>
+    body {
+      margin: 0;
+      background: #060910;
+      display: grid;
+      place-items: center;
+      height: 100dvh;
+    }
+    canvas {
+      width: min(100vw, 177.777vh, 1440px);
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+    dialog {
+      font:
+        24px/1.45 ArkPixel,
+        monospace;
+      color: #e9f4fc;
+      background: #0b1526;
+      width: min(570px, 86vw);
+      padding: 28px 36px;
+      border: 3px solid #93f3da;
+      pointer-events: none;
+      user-select: none;
+    }
+    dialog::backdrop {
+      background: #050914cc;
+    }
+    h2 {
+      font: inherit;
+      font-size: 36px;
+      margin: 0 0 18px;
+      color: #92ffe6;
+    }
+    section {
+      display: flex;
+      gap: 16px;
+      margin: 16px 0;
+    }
+    section > div {
+      padding: 9px 18px;
+      background: #20304a;
+      flex: 1;
+      border: 2px solid transparent;
+    }
+    .selected {
+      border-color: #92ffe6;
+      color: #92ffe6;
+    }
+    b {
+      float: right;
+      font-weight: 400;
+    }
+    p {
+      margin: 14px 0;
+      font-size: 21px;
+      color: #b7d1e6;
+    }
+    output {
+      color: #ffbf77;
+      font-size: 20px;
+    }
+  </style>
+  <body>
+    <dialog aria-labelledby="heading">
+      <h2 id="heading">来弹数字位数</h2>
+      <section>
+        <div>最短 <b id="min"></b></div>
+        <div>最长 <b id="max"></b></div>
+      </section>
+      <output aria-live="polite"></output>
+      <p>上下键或 Tab 选择　左右键调整　R 重置<br />也可直接按 3、4、5 输入位数。</p>
+      <p>裂隙共鸣持续 9 秒，世界速度 20%。<br />单键拦截来弹，击杀恢复 5 HP。</p>
+      <div>Enter 保存　　Esc 取消</div>
+    </dialog>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
